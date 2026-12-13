@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Campus Cafe",
+    "slug": "campus-cafe",
+    "scheme": "campuscafe",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"]
+  }
+}
