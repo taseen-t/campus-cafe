@@ -1,4 +1,5 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Button, FlatList, StyleSheet, Text, View } from 'react-native';
 import MenuCard from '../components/MenuCard';
 
 const menu = [
@@ -10,6 +11,19 @@ const menu = [
 ];
 
 export default function Menu() {
+  const [count, setCount] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  const handleAdd = (price) => {
+    setCount(count + 1);
+    setTotal(total + price);
+  };
+
+  const handleClear = () => {
+    setCount(0);
+    setTotal(0);
+  };
+
   return (
     <View style={styles.screen}>
       <Text>Campus Cafe</Text>
@@ -19,10 +33,19 @@ export default function Menu() {
         data={menu}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <MenuCard name={item.name} price={item.price} details={item.details} />
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+            onPress={() => handleAdd(item.price)}
+          />
         )}
         ListEmptyComponent={<Text>No items found</Text>}
       />
+
+      <Text>Items: {count}</Text>
+      <Text>Total: Rs. {total}</Text>
+      <Button title="Clear Order" onPress={handleClear} />
     </View>
   );
 }
